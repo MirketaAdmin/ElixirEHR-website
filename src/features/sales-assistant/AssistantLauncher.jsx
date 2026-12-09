@@ -4,6 +4,7 @@ import { DISCOVERY_URL } from './discovery.mjs';
 import { browserSessionStorage } from './humanSession.mjs';
 import { listenForOpenAssistant } from './openAssistant.mjs';
 import styles from './SalesAssistant.module.css';
+import { trackFitz } from '../../telemetry/track';
 
 const SalesAssistant = lazy(() => import('./SalesAssistant'));
 const PULSE_KEY = 'elixir-assistant-pulsed';
@@ -36,6 +37,7 @@ export default function AssistantLauncher() {
     if (mode === 'off') { window.location.assign(DISCOVERY_URL); return; }
     requests.current += 1;
     setOpenRequest({ ...detail, id: requests.current });
+    trackFitz('fitz_open', { source: detail?.prompt ? 'page_prompt' : 'page_link' });
     setOpenedOnce(true);
     setOpen(true);
   }), []);
@@ -46,7 +48,7 @@ export default function AssistantLauncher() {
   }
   return (
     <>
-      <button ref={button} className={`${styles.launcher} ${styles.compact} ${pulse ? styles.attention : ''}`} type="button" onClick={() => { setPulse(false); setOpenedOnce(true); setOpen(true); }} onAnimationEnd={() => setPulse(false)} aria-haspopup="dialog" aria-expanded={open}>
+      <button ref={button} className={`${styles.launcher} ${styles.compact} ${pulse ? styles.attention : ''}`} type="button" onClick={() => { setPulse(false); setOpenedOnce(true); setOpen(true); trackFitz('fitz_open', { source: 'launcher' }); }} onAnimationEnd={() => setPulse(false)} aria-haspopup="dialog" aria-expanded={open}>
         <span className={styles.launcherIcon} aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
         </span>

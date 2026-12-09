@@ -8,13 +8,14 @@ import { HumanCheckError, sharedSessionStore } from './humanSession.mjs';
 import HumanCheck from './HumanCheck';
 import LeadReview from './LeadReview';
 import styles from './SalesAssistant.module.css';
+import { trackFitz } from '../../telemetry/track';
 
 // In-chat requests stay available in previews and development; on the public site the
 // discovery-call link is the handoff unless lead submission is separately enabled.
 const LEAD_FORM_ENABLED = PRIVATE_PREVIEW || import.meta.env.DEV || import.meta.env.VITE_ELIXIR_LEAD_SUBMISSION_ENABLED === 'true';
 
 function DiscoveryLink({ cta, className }) {
-  return <a className={className} href={cta.href}>{cta.label}<span aria-hidden="true"> →</span></a>;
+  return <a className={className} href={cta.href} onClick={() => trackFitz('fitz_book_call')}>{cta.label}<span aria-hidden="true"> →</span></a>;
 }
 
 // Room kept at the bottom of the view when deciding whether a reply and what follows it fit.

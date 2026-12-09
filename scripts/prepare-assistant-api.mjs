@@ -18,10 +18,10 @@ export function prepareAssistantApi({ sourceDir = 'api', outputDir = 'work/team-
       const path = join(folder, entry.name);
       const name = relative(source, path).split(sep).join('/');
       if (entry.isDirectory()) {
-        if (['chat', 'lib', 'shared'].includes(name)) visit(path);
+        if (['chat', 'hit', 'lib', 'shared'].includes(name)) visit(path);
         continue;
       }
-      const allowed = ['host.json', 'package.json', 'chat/function.json', 'chat/index.cjs'].includes(name) || /^(?:lib|shared)\/[^/]+\.(?:mjs|cjs|json)$/.test(name);
+      const allowed = ['host.json', 'package.json', 'chat/function.json', 'chat/index.cjs', 'hit/function.json', 'hit/index.cjs'].includes(name) || /^(?:lib|shared)\/[^/]+\.(?:mjs|cjs|json)$/.test(name);
       if (!entry.isFile() || !allowed) continue;
       mkdirSync(dirname(join(staging, name)), { recursive: true });
       copyFileSync(path, join(staging, name));
@@ -30,7 +30,7 @@ export function prepareAssistantApi({ sourceDir = 'api', outputDir = 'work/team-
   }
   try {
     visit(source);
-    for (const required of ['host.json', 'package.json', 'chat/function.json', 'chat/index.cjs']) {
+    for (const required of ['host.json', 'package.json', 'chat/function.json', 'chat/index.cjs', 'hit/function.json', 'hit/index.cjs']) {
       if (!files.includes(required)) throw new Error(`Missing API runtime file: ${required}`);
     }
     rmSync(output, { recursive: true, force: true });

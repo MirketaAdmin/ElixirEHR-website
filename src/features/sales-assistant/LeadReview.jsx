@@ -5,6 +5,7 @@ import { webToLead } from '../../data/webToLead';
 import { WebToLeadFields, Recaptcha } from '../../components/forms/WebToLead/WebToLead';
 import { hasRecaptchaResponse, useResetOnPageShow } from '../../components/forms/WebToLead/webToLeadHelpers';
 import styles from './SalesAssistant.module.css';
+import { trackFitz } from '../../telemetry/track';
 
 export default function LeadReview({ state, mode, onBack, onDraftChange }) {
   const { summary, role, preferredTime } = state.leadDraft;
@@ -21,6 +22,7 @@ export default function LeadReview({ state, mode, onBack, onDraftChange }) {
     if (!canSubmit) { event.preventDefault(); setNotice('Preview only. No request has been sent or meeting booked.'); return; }
     if (sending || captchaUnavailable || !hasRecaptchaResponse(event.currentTarget)) { event.preventDefault(); setNotice('Please complete the verification, then submit your request.'); return; }
     setSending(true);
+    trackFitz('fitz_demo_request');
     setNotice('Submitting your request. A meeting is not reserved yet.');
   }
   return (

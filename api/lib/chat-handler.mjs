@@ -4,6 +4,7 @@ import { reviewKnowledge } from './review-knowledge.mjs';
 import { createHostedModel, ModelRateLimitError } from './hosted-model.mjs';
 import { clientAddress, clientAddressSource, createClientLimiter } from './client-limit.mjs';
 import { createHumanCheck } from './human-check.mjs';
+import { cleanPath, createTelemetry, deviceClass } from './telemetry.mjs';
 
 const headers = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
 const failure = (status, code, error) => ({ status, headers, body: { code, error } });
@@ -38,7 +39,42 @@ export function humanCheckFromEnv(env = {}, options = {}) {
   return createHumanCheck({ secret: env.ASSISTANT_SESSION_SECRET, recaptchaSecret: String(env.ASSISTANT_RECAPTCHA_SECRET ?? '').trim(), ...options });
 }
 
-export function createChatHandler({ env = process.env, fetchImpl = fetch, knowledge, clientLimiter = createClientLimiter(), humanCheck = humanCheckFromEnv(env) } = {}) {
+/** The fixed-vocabulary outcome of one chat request, for the usage counts. */
+export function chatOutcome(result) {
+  if (result.status === 200) return 'answered';
+  const code = result.body?.code;
+  if (code === 'HUMAN_CHECK') return result.body?.reason === 'failed' ? 'human_check_failed' : 'human_check';
+  if (code === 'PLEASE_WAIT') return 'limited';
+  if (code === 'INVALID_MESSAGE' || code === 'MESSAGE_TOO_LARGE') return 'invalid';
+  if (code === 'ASSISTANT_UNAVAILABLE' && result.headers?.['X-Assistant-Failed']) return 'model_error';
+  return 'unavailable';
+}
+
+/**
+ * The chat handler with one anonymous usage event per request (telemetry.mjs): outcome, turn number,
+ * page, model label and latency. Never the messages, the answer, the address or the session token.
+ */
+export function createChatHandler(options = {}) {
+  const { track = createTelemetry({ env: options.env ?? process.env }), ...coreOptions } = options;
+  const handle = createChatHandlerCore(coreOptions);
+  return async (body, context = {}) => {
+    const started = Date.now();
+    const result = await handle(body, context);
+    const messages = Array.isArray(body?.messages) ? body.messages : [];
+    const turn = messages.filter((message) => message?.role === 'user').length;
+    await track('fitz_chat', {
+      outcome: chatOutcome(result),
+      model: result.headers?.['X-Assistant-Model'],
+      recovered: result.headers?.['X-Assistant-Recovered'] ? 'yes' : undefined,
+      page: cleanPath(body?.sourcePath) ?? undefined,
+      providerType: typeof body?.providerType === 'string' ? body.providerType.slice(0, 40) : undefined,
+      device: deviceClass(context.headers?.['user-agent']),
+    }, { turn, latencyMs: Date.now() - started });
+    return result;
+  };
+}
+
+function createChatHandlerCore({ env = process.env, fetchImpl = fetch, knowledge, clientLimiter = createClientLimiter(), humanCheck = humanCheckFromEnv(env) } = {}) {
   const review = env.ASSISTANT_KNOWLEDGE_MODE === 'review' && env.ASSISTANT_REVIEW_ENVIRONMENT === 'latest';
   const entries = knowledge ?? (review ? reviewKnowledge : approvedKnowledge);
   const addressSource = clientAddressSource(env.ASSISTANT_CLIENT_ADDRESS_SOURCE);

@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import PageViewTracker from './telemetry/PageViewTracker';
 import MainLayout from './layouts/MainLayout/MainLayout';
 import Home from './pages/Home/Home';
 import AboutUs from './pages/AboutUs/AboutUs';
@@ -167,6 +168,7 @@ export function AppRoutes() {
 function App() {
   return (
     <BrowserRouter>
+      <PageViewTracker />
       <AppRoutes />
     </BrowserRouter>
   );

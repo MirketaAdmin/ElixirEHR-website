@@ -210,6 +210,20 @@ To permit real submission, all of these must hold: hosted mode, non-private-prev
 
 There is no live calendar integration in this increment. A preferred demo time is a request, never a reservation. The team must supply its booking provider, owner/calendar and confirmation rules before adding actual meeting creation. Raw chats are not sent to Salesforce; the visitor-approved summary is the handoff.
 
+## Usage counts and site traffic (2026-12-09)
+
+Anonymous counts so the team can see how many people visit and use Ask Fitz, without recording what anyone types. Asked for by Shruti Sharma (Teams, 2026-12-09).
+
+- **What is recorded:** one Application Insights custom event per Ask Fitz request (`fitz_chat`: outcome `answered` / `human_check` / `human_check_failed` / `limited` / `invalid` / `model_error` / `unavailable`, page path, model label, provider type chosen on the page, device class, turn number, latency) from `api/lib/chat-handler.mjs`, and one per page view and Ask Fitz action from the page (`page_view` with the referring site's domain, `fitz_open` with how it was opened, `fitz_book_call`, `fitz_demo_request`) through `POST /api/hit` (`api/lib/hit-handler.mjs`, sent by `src/telemetry/track.js` with `navigator.sendBeacon`, production host only).
+- **What is never recorded:** message text, answers, IP addresses, cookies, session tokens, user-agent strings, query strings. The device is kept only as `mobile` / `desktop`; crawlers and monitors are not counted. Nothing identifies a person, so no cookie consent is needed and visitors who reject cookies are still counted.
+- **Google Analytics:** the same Fitz actions are also sent as GA4 events (`fitz_open`, `fitz_book_call`, `fitz_demo_request`) through the site's existing `gtag`, which honours the visitor's consent choice (Consent Mode).
+- **Where it goes:** Application Insights `elixir-site-telemetry` (RG-Mirketa-Website, workspace-based on Log Analytics `fitz-guard-logs`, daily cap 0.2 GB). The API reads `APPLICATIONINSIGHTS_CONNECTION_STRING` (an ingestion address, not a secret); unset, telemetry is off. A failed send is dropped after 1.5 s and never changes the reply.
+- **Queries** (Log Analytics `fitz-guard-logs`, table `AppEvents`):
+  - Daily counts: `AppEvents | where TimeGenerated > ago(30d) | summarize count() by Name, bin(TimeGenerated, 1d)`
+  - Conversations and messages: `AppEvents | where Name == "fitz_chat" | summarize messages = count(), conversations = countif(toint(Measurements.turn) == 1), answered = countif(Properties.outcome == "answered") by bin(TimeGenerated, 1d)`
+  - Top pages and sources: `AppEvents | where Name == "page_view" | summarize views = count() by tostring(Properties.page) | top 20 by views` and the same by `tostring(Properties.referrer)`
+- **Privacy policy:** the policy should say the site counts page views and assistant use anonymously, without cookies or anything that identifies a visitor (owner: Sattyam Choudhary).
+
 ## Production deploys from GitHub (2026-12-04)
 
 `.github/workflows/azure-static-web-apps.yml` makes `main` the one source of production. A pull request into `main` runs lint, `npm test` and the production build (Ask Fitz on) without deploying, so it can be reviewed first. A push to `main` (a merged pull request) or a manual run deploys the site **and** the assistant API to the production environment. `deploy/staticwebapp.config.json` is the production routing config (the 157 old-site redirects, `apiRuntime` node:22, `/api/*` outside the SPA fallback); edit redirects there. The workflow needs the repository secret `AZURE_STATIC_WEB_APPS_API_TOKEN` (the deployment token of `elixir-website-preview`). Why: on 2026-12-01 a production deploy built from `main` without the assistant replaced the Fitz build, and Fitz was off until 2026-12-04. Never deploy production from a build that leaves out `VITE_ELIXIR_ASSISTANT_MODE=hosted` or the API.

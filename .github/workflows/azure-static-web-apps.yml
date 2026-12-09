@@ -56,7 +56,7 @@ jobs:
           cp deploy/staticwebapp.config.json dist/staticwebapp.config.json
           node scripts/prepare-assistant-api.mjs api work/prod-api
           test -f dist/index.html
-          test -f work/prod-api/chat/index.cjs
+          test -f work/prod-api/chat/index.cjs && test -f work/prod-api/hit/index.cjs
           grep -q 'Ask Fitz' dist/assets/*.js
 
       - name: Deploy site and assistant API to production
