@@ -37,7 +37,9 @@
   align-items: center;
   gap: 4px;
   height: 36px;
-  padding: 0 16px;
+  /* 14px, not 16px: at 1440 the sixth pill was cut off at the content edge; this fits all six.
+     Narrower screens still scroll the row, with the shared scroll cue (data-scroll-cue). */
+  padding: 0 14px;
   border: 0;
   border-radius: 999px;
   background: var(--color-surface);

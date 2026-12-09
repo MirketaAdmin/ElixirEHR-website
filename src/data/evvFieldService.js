@@ -265,6 +265,8 @@ export const fsTalk = {
   trustedLine: 'Trusted by Enterprise HCBS & Home Health Providers on Salesforce',
   form: {
     fieldNames: ['firstName', 'lastName', 'email', 'phone', 'message'],
+    // The shared placeholder asks about Kratu AI; this is an EVV demo form.
+    fieldOverrides: { message: { placeholder: 'Tell us about your EVV and Salesforce Field Service needs.' } },
     submitLabel: 'Request EVV Demo',
   },
 };
@@ -273,7 +275,7 @@ export const fsTalk = {
 export const fsCtaBand = {
   title: 'See Salesforce-Native EVV in Elixir',
   description:
-    'If you use Salesforce Field Service, Health Cloud, Service Cloud or a Salesforce-based home- care workflow, see how Elixir can connect EVV to the rest of your care-delivery and billing process.',
+    'If you use Salesforce Field Service, Health Cloud, Service Cloud or a Salesforce-based home-care workflow, see how Elixir can connect EVV to the rest of your care-delivery and billing process.',
   cta: { label: 'Request EVV Demo', to: '/request-demo/' },
   secondaryCta: { label: 'Schedule a Demo', to: '/request-demo/' },
 };

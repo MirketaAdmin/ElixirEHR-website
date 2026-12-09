@@ -26,20 +26,34 @@
   max-width: 1440px;
   height: calc(var(--active-h) + 64px);
   margin: 32px auto 0;
+  /* Clip the row sideways only: the active card's shadow (60px deep) runs past the 32px below it
+     and would otherwise end in a hard line. `hidden` is the fallback where `clip` is unsupported. */
   overflow: hidden;
+  overflow: clip visible;
   /* Horizontal touch drags go to the carousel's swipe; vertical ones still scroll the page. */
   touch-action: pan-y;
 }
 
-@media (min-width: 1441px) {
-  .stage {
-    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  }
-}
-
+/* The cards cut off by the row's ends fade to a faint ghost instead of ending mid-word; the active
+   card and its neighbours (`--solid` either side of the centre) stay solid. The fade is on the
+   track, not the stage, so the arrows stay solid too. */
 .track {
+  --solid: calc(var(--w) * 1.5 + var(--gap));
+
   position: absolute;
-  inset: 0;
+  /* Taller than the row by the shadow's depth both ways (the cards stay centred), so the mask
+     does not cut the shadow; it lets pointer events through except on the cards. */
+  inset: -64px 0;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    rgb(0 0 0 / 0.2) calc(50% - var(--solid) - 6px),
+    #000 calc(50% - var(--solid)),
+    #000 calc(50% + var(--solid)),
+    rgb(0 0 0 / 0.2) calc(50% + var(--solid) + 6px),
+    transparent
+  );
 }
 
 .card {
@@ -52,6 +66,7 @@
   border-radius: 16px;
   background: var(--color-white);
   box-shadow: 0 10px 30px rgb(31 24 35 / 0.08);
+  pointer-events: auto;
   transform: translate3d(calc(-50% + var(--offset) * (var(--w) + var(--gap))), -50%, 0);
   transition:
     transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
@@ -392,6 +407,11 @@
     --active-h: 484px;
 
     margin-top: 24px;
+  }
+
+  /* Only slivers of the neighbours reach the screen: they fade, and only the active card is solid. */
+  .track {
+    --solid: calc(var(--w) * 0.5);
   }
 
   .figure {

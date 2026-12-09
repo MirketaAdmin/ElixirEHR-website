@@ -269,10 +269,11 @@ export const coPilotDictation = {
   },
 };
 
-// The frame's forced line breaks inside two of the card texts are dropped.
+// The frame's forced line breaks inside two of the card texts are dropped. The frame had this title and
+// the Clinical Control title the wrong way round; each now heads the cards it describes.
 export const coPilotSafety = {
   eyebrow: 'Clinical Safety Boundary',
-  title: 'AI clinical notes on your own templates, not just SOAP notes',
+  title: 'Approving a note does not send orders or prescriptions',
   description:
     'Kratu strictly decouples documentation generation from clinical orders. The physician remains the absolute, legal barrier between recommendation and execution.',
   checkIcon: { src: safetyCheckIcon, size: [15, 15] },
@@ -312,7 +313,7 @@ export const coPilotSafety = {
 // line break inside the first block is dropped.
 export const coPilotControl = {
   eyebrow: 'Clinical Control',
-  title: 'Approving a note does not send orders or prescriptions',
+  title: 'AI clinical notes on your own templates, not just SOAP notes',
   description:
     'Rigid general-practice SOAP formats fail in psychiatric intakes, addiction therapy, and multi-disciplinary specialties. Kratu Co-Pilot adapts natively to your exact clinical taxonomy.',
   items: [

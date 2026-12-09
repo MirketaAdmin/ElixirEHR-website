@@ -255,6 +255,16 @@
   color: var(--color-heading);
 }
 
+/* On a case-study title slide the top-right corner is the "elixir" wordmark, which the badge covered:
+   the badge straddles the slide's bottom edge at the text's left inset instead. */
+.badgeOnEdge {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 32px;
+  transform: translateY(50%);
+}
+
 .body {
   display: flex;
   flex: 1;
@@ -347,5 +357,9 @@
 
   .body {
     padding: 24px 20px;
+  }
+
+  .badgeOnEdge {
+    left: 20px;
   }
 }

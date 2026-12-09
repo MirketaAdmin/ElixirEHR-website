@@ -45,10 +45,10 @@ export const aeHero = {
   currentPage: 'Aesthetic Practices',
   titleLines: ['Aesthetic Practice', 'Management', 'Software for Medical', 'Spas and Cash-Pay', 'Clinics'],
   titleAccent: [],
-  // The frame repeats the Telehealth hero's description here, word for word. Reproduced as drawn;
-  // see DESIGN-SYSTEM.md (open questions).
+  // The frame repeats the Telehealth hero's description here, word for word, which reads as a paste
+  // error on a med-spa page; the approved SEO sheet's description for this page is used instead.
   description:
-    'Adopting telehealth should not mean adopting a second system. In Elixir the virtual visit is scheduled on the same calendar, documented in the same chart and billed from the same record as everything else you do.',
+    'Organize consultations, treatment histories, client notes and bookings for aesthetic services with a more connected clinic workflow.',
   primaryCta: { label: 'Request a Demo', to: '/request-demo/', arrow: false },
   // The frame gives no destination; it scrolls to "Before-and-After Photos Are Marketing Assets…".
   secondaryCta: { label: 'The before-and-after problem', href: '#before-and-after' },

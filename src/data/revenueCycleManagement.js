@@ -19,6 +19,10 @@ import medicalGroupsIcon from '../assets/revenue-cycle-management/icon-medical-g
 import communityHealthIcon from '../assets/revenue-cycle-management/icon-community-health.png';
 import billingOrganizationsIcon from '../assets/revenue-cycle-management/icon-billing-organizations.png';
 
+// Cards that keep the frame's hard line breaks in `lines` also carry the same copy as one `text`
+// string, so a section can render either form.
+const withText = (items) => items.map((item) => ({ ...item, text: item.lines.join(' ') }));
+
 export const rcmHero = {
   currentPage: 'Revenue Cycle Management',
   titleLines: ['Healthcare Revenue', 'Cycle Management and', 'Payer Workflows'],
@@ -151,7 +155,7 @@ export const claimForms = {
   description:
     'Elixir produces both claim types from the same patient and encounter data, so professional and institutional billing run on one record set.',
   // `lines` keeps the frame's hard line breaks inside each card description.
-  forms: [
+  forms: withText([
     {
       title: 'CMS-1500 Professional Claims',
       lines: [
@@ -168,7 +172,7 @@ export const claimForms = {
       ],
       image: { src: ub04Form, alt: 'UB-04 institutional claim form screen in Elixir' },
     },
-  ],
+  ]),
 };
 
 export const medicalClaims = {
@@ -312,7 +316,7 @@ export const appeals = {
   description:
     "Some denials are corrections. Others are disagreements, and they need an appeal. Elixir keeps the evidence in one place: the claim as submitted, the payer's adjudication, the clinical documentation from the encounter, the authorization on file and the eligibility response captured at intake.",
   // `lines` keeps the frame's hard line breaks inside each card description.
-  steps: [
+  steps: withText([
     {
       title: 'Identify claims to appeal',
       lines: [
@@ -334,7 +338,7 @@ export const appeals = {
         'Record appeal activity, dates and outcomes against the claim and payer so follow-up and timely filing deadlines stay visible.',
       ],
     },
-  ],
+  ]),
   footnote:
     'Appeal submission methods vary by payer and by plan. Electronic appeal submission is available only where the payer supports it and where the connection has been implemented for your organization.',
 };
@@ -417,12 +421,12 @@ export const rcmWorkflows = {
   titleLines: ['RCM Workflows for Healthcare', 'Organizations'],
   description:
     'The revenue cycle is the same shape everywhere, but the pressure points differ. These are the patterns Elixir is configured around.',
-  // Copy is reproduced exactly as in the frame (including "fromencounters" and "claims,payments").
+  // Copy as in the frame, with the frame's missing spaces ("fromencounters", "claims,payments") restored.
   organizations: [
     {
       title: 'Behavioral health organizations',
       description:
-        'Intake and coverage capture, authorization tracking against approved units, recurring service documentation, claim generation fromencounters, and denial follow-up where authorization and medical necessity are the common causes.',
+        'Intake and coverage capture, authorization tracking against approved units, recurring service documentation, claim generation from encounters, and denial follow-up where authorization and medical necessity are the common causes.',
       icon: behavioralHealthIcon,
       iconSize: [16, 17],
     },
@@ -436,7 +440,7 @@ export const rcmWorkflows = {
     {
       title: 'Community and public health',
       description:
-        'Multiple programs and funding sources against one patient record, insurance where it exists, and claims,payments and patient financial workflows kept distinct per program.',
+        'Multiple programs and funding sources against one patient record, insurance where it exists, and claims, payments and patient financial workflows kept distinct per program.',
       icon: communityHealthIcon,
       iconSize: [20, 11],
     },

@@ -25,7 +25,14 @@ function ResourceCard({ post, tag, meta = [], excerpt, action, layout = 'stacked
   return (
     <article className={cn(styles.card, styles[layout], styles[size])}>
       <div className={styles.media}>
-        <img loading="lazy" decoding="async" src={post.cardImage.src} alt={post.cardImage.alt} className={styles.image} />
+        <img
+          loading="lazy"
+          decoding="async"
+          src={post.cardImage.src}
+          alt={post.cardImage.alt}
+          className={styles.image}
+          style={{ objectPosition: post.cardImage.position }}
+        />
         {tag && <span className={styles.tag}>{tag}</span>}
       </div>
       <div className={styles.body}>

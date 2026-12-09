@@ -121,4 +121,14 @@
     font-size: 32px;
     line-height: 40px;
   }
+
+  /* The full placeholder fits a phone-width field instead of being cut off ("…or keyword"); typed
+     text stays 16px, so iOS does not zoom. */
+  .searchInput {
+    padding-right: 16px;
+  }
+
+  .searchInput::placeholder {
+    font-size: 14px;
+  }
 }
