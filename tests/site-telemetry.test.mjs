@@ -9,7 +9,8 @@ const CONNECTION = `InstrumentationKey=${KEY};IngestionEndpoint=https://eastus2-
 const ALLOW_ALL = { admit: () => ({ ok: true }), prove: async () => ({ ok: true }), issue: () => '' };
 const DESKTOP = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
 
-const recorder = () => { const events = []; const track = async (name, properties = {}, measurements = {}) => { events.push({ name, properties, measurements }); return true; }; return { events, track }; };
+// Mirrors track(): properties left undefined are not sent.
+const recorder = () => { const events = []; const track = async (name, properties = {}, measurements = {}) => { events.push({ name, properties: Object.fromEntries(Object.entries(properties).filter(([, value]) => value !== undefined)), measurements }); return true; }; return { events, track }; };
 
 test('connection string: endpoint and key parsed; anything malformed turns telemetry off', () => {
   assert.deepEqual(parseConnectionString(CONNECTION), { key: KEY, url: 'https://eastus2-3.in.applicationinsights.azure.com/v2.1/track' });
@@ -95,7 +96,7 @@ test('hit endpoint: allowed events are counted; bots, unknown events and bad pat
   assert.equal((await hit('x'.repeat(2000), ctx)).status, 413);
   assert.deepEqual(events, [
     { name: 'page_view', properties: { page: '/ehr-software/', referrer: 'linkedin.com', device: 'desktop' }, measurements: {} },
-    { name: 'fitz_open', properties: { page: '/', referrer: undefined, device: 'desktop' }, measurements: {} },
+    { name: 'fitz_open', properties: { page: '/', device: 'desktop' }, measurements: {} },
   ]);
   assert.deepEqual([...HIT_EVENTS].sort(), ['fitz_book_call', 'fitz_demo_request', 'fitz_open', 'page_view']);
 });
