@@ -42,7 +42,23 @@ function buildSchema(post, type, url, image, description) {
   };
 }
 
-/** Per-post <head> tags (React 19 hoists them): title, description, canonical, Open Graph + X card tags (SocialMeta), article:* tags, and JSON-LD. */
+// FAQPage structured data for a post with an `faq` list ([{ question, answer }]), the same list
+// that renders its FAQ section.
+function buildFaqSchema(faq) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  };
+}
+
+const toJsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+/** Per-post <head> tags (React 19 hoists them): title, description, canonical, Open Graph + X card tags (SocialMeta), article:* tags, and JSON-LD (plus FAQPage when the post has an `faq`). */
 function PostSeo({ post, type }) {
   const title = post.seo?.title ?? `${post.title} | ${SITE_NAME} ${type.plural}`;
   const description = post.seo?.description ?? post.excerpt;
@@ -50,7 +66,8 @@ function PostSeo({ post, type }) {
   // Structured data keeps the post's own featured image; share previews use the Elixir logo.
   const featuredSrc = post.seo?.image ?? post.heroImage?.src ?? post.cardImage?.src;
   const image = featuredSrc ? absolute(featuredSrc) : null;
-  const schema = JSON.stringify(buildSchema(post, type, url, image, description)).replace(/</g, '\\u003c');
+  const schema = toJsonLd(buildSchema(post, type, url, image, description));
+  const faqSchema = post.faq?.length ? toJsonLd(buildFaqSchema(post.faq)) : null;
 
   return (
     <>
@@ -65,6 +82,7 @@ function PostSeo({ post, type }) {
       {post.author && <meta property="article:author" content={post.author} />}
       <meta property="article:section" content={type.label} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
+      {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqSchema }} />}
     </>
   );
 }
