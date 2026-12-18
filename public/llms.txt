@@ -1,0 +1,109 @@
+# Elixir EHR
+
+> Elixir is an AI-powered EHR and practice management suite built on Salesforce, from Mirketa Inc. It brings clinical documentation, scheduling, patient engagement, billing and revenue cycle management into one platform, and it is an ONC Certified Health IT Module.
+
+Every page listed here is the canonical URL on https://www.elixirehr.com/. Descriptions are taken from each page's own summary. Product questions and demo requests: https://www.elixirehr.com/contact-us/
+
+## Platform
+
+- [Elixir home](https://www.elixirehr.com/): Automate clinical documentation, predict claim denials, and streamline patient care with AI-powered clinical workflows that actually learn from your practice.
+- [EHR software](https://www.elixirehr.com/ehr-software/): Bring patient charts, appointments, billing and care workflows into one EHR experience.
+- [Why Elixir](https://www.elixirehr.com/why-elixir/): The thinking behind ElixirEHR and how its approach to connected workflows, usability and care team needs differs.
+- [Feature videos](https://www.elixirehr.com/feature-videos/): Short videos showcasing ElixirEHR product workflows and tools for healthcare teams.
+- [Release notes](https://www.elixirehr.com/release-notes/): Updates, improvements and fixes across ElixirEHR product versions.
+
+## AI capabilities
+
+- [Healthcare AI platform](https://www.elixirehr.com/healthcare-ai-platform/): Where AI can help care teams with information access, routine administration and clinical workflow support, with people in control.
+- [AI clinical documentation](https://www.elixirehr.com/ai-clinical-documentation/): How AI-assisted drafts can support clinical documentation while keeping clinician review essential.
+- [AI pre-visit preparation](https://www.elixirehr.com/ai-pre-visit-preparation/): AI-assisted patient context and a more organized view of information to review before a visit.
+- [AI accounts receivable management](https://www.elixirehr.com/ai-accounts-receivable-management/): Identify accounts that need attention, organize follow-up tasks and explore AI-assisted workflows for healthcare receivables.
+- [Payer policy intelligence](https://www.elixirehr.com/payer-policy-intelligence/): Organize payer policy details and changes that influence coverage checks, authorizations and claims.
+- [Responsible AI in healthcare](https://www.elixirehr.com/responsible-ai-in-healthcare/): Oversight, transparency, patient privacy and safeguards for AI-enabled workflows.
+
+## Revenue cycle and billing
+
+- [Revenue cycle management software](https://www.elixirehr.com/rcm-software/): From insurance verification to payment follow-up, connected billing workflows for each stage of the revenue cycle.
+- [Billing](https://www.elixirehr.com/billing/): Elixir's billing workflows, from insurance verification to payment follow-up.
+- [Claims processing software](https://www.elixirehr.com/claims-processing-software/): Move claims from preparation through submission and follow-up with clearer status tracking.
+- [Denial management software](https://www.elixirehr.com/denial-management-software/): Find why claims were denied, prioritize next steps and track appeals.
+- [Insurance eligibility verification](https://www.elixirehr.com/insurance-eligibility-verification/): Check coverage before appointments and spot eligibility issues sooner.
+- [Electronic prior authorization](https://www.elixirehr.com/electronic-prior-authorization/): Keep authorization requests, documentation and payer responses organized from request to decision.
+
+## Patient engagement and access
+
+- [Patient portal software](https://www.elixirehr.com/patient-portal-software/): Patients complete forms, view appointment information and communicate with their care team online.
+- [Patient no-show software](https://www.elixirehr.com/patient-no-show-software/): Missed-visit tracking, appointment reminders and follow-up workflows.
+- [No-show cost calculator](https://www.elixirehr.com/no-show-cost-calculator/): Estimate the revenue impact of missed appointments from your own numbers.
+- [Healthcare contact center](https://www.elixirehr.com/healthcare-contact-center/): Bring patient calls and service requests into a coordinated workflow.
+
+## Care coordination and care management
+
+- [Care coordination software](https://www.elixirehr.com/care-coordination-software/): Keep referrals, handoffs and follow-ups visible across teams.
+- [Care management software](https://www.elixirehr.com/care-management-software/): Track patient goals, outreach and follow-up across ongoing care programs.
+- [Care plan software](https://www.elixirehr.com/care-plan-software/): Build and update individualized plans, assign care tasks and keep progress visible.
+- [SDOH software](https://www.elixirehr.com/sdoh-software/): Capture social needs screening results and support referral workflows beyond the clinical encounter.
+- [Value-based care software](https://www.elixirehr.com/value-based-care-software/): Connect care activities with quality measures, patient engagement and follow-up tracking.
+
+## Home care and EVV
+
+- [Electronic visit verification software](https://www.elixirehr.com/evv-software/): Capture visit details, review exceptions and manage EVV records.
+- [Salesforce EVV](https://www.elixirehr.com/salesforce-evv/): An EVV workflow on Salesforce connecting visit records with care teams, service coordination and reporting.
+- [Caregiver mobile app](https://www.elixirehr.com/caregiver-mobile-app/): Caregivers review visit information, complete documentation and stay connected in the field.
+
+## Specialties and care settings
+
+- [Behavioral health EHR](https://www.elixirehr.com/behavioral-health-ehr/): Assessments, progress notes and treatment plans connected from intake through ongoing care.
+- [Mental health EHR](https://www.elixirehr.com/mental-health-ehr/): Notes, appointments, patient histories and treatment planning for counseling and psychiatric care.
+- [Addiction treatment EMR](https://www.elixirehr.com/addiction-treatment-emr/): Intake, assessments, clinical notes and recovery planning for substance use disorder treatment.
+- [Treatment center software](https://www.elixirehr.com/treatment-center-software/): Admissions, assessments, treatment plans and ongoing documentation across a treatment program.
+- [Ambulatory EHR](https://www.elixirehr.com/ambulatory-ehr/): Outpatient encounters, records and scheduling.
+- [Telehealth EHR](https://www.elixirehr.com/telehealth-ehr/): Virtual visits tied to patient records, documentation and follow-up.
+- [Small practice EHR](https://www.elixirehr.com/small-practice-ehr/): Charts, appointments and daily administration for smaller practices.
+- [Aesthetic practice EHR](https://www.elixirehr.com/aesthetic-practice-ehr/): Consultations, treatment histories, client notes and bookings for aesthetic services.
+- [Student health records software](https://www.elixirehr.com/student-health-records-software/): Visit documentation and student health information for campus health teams.
+
+## Compliance, security and interoperability
+
+- [ONC certified module](https://www.elixirehr.com/onc-certification/elixir-certified-module/): Elixir's ONC Health IT certification record: certificate number, date certified, all 21 certified criteria under 45 CFR 170.315, costs and limitations disclosure, and real world testing documents.
+- [API developer portal](https://www.elixirehr.com/onc-certification/api-developer-portal/): Open FHIR and C-CDA API documentation: OAuth 2.0 authentication, fourteen FHIR resource endpoints, the C-CDA all-data request, error handling and terms of use.
+- [Patient EHI export](https://www.elixirehr.com/onc-certification/patient-ehi-export/): How to export a single patient's or a patient population's electronic health information from Elixir EHR (the (b)(10) EHI Data Export Guide).
+- [Multi-factor authentication](https://www.elixirehr.com/onc-certification/onc-mfa-use-cases/): The authentication factors Elixir supports, using the Salesforce platform's MFA capability.
+- [HIPAA compliant EHR](https://www.elixirehr.com/hipaa-compliant-ehr/): Access controls, audit features, vendor responsibilities and other safeguards to check when choosing an EHR.
+- [Salesforce data security in healthcare](https://www.elixirehr.com/salesforce-data-security/): How Salesforce permissions, access settings and optional security tools help manage sensitive health data.
+- [Healthcare interoperability](https://www.elixirehr.com/healthcare-interoperability/): How health systems share clinical information through FHIR, HL7 and EHR connections.
+
+## Customer stories
+
+- [Case studies](https://www.elixirehr.com/case-studies/): Challenges, approaches and outcomes behind real customer projects.
+- [Success stories](https://www.elixirehr.com/success-stories/): How healthcare teams use ElixirEHR, in their own words.
+- [OncoHost: claim processing with Elixir billing](https://www.elixirehr.com/case-study/oncohost-claim-processing-elixir-billing/): OncoHost automated medical billing and claims with Elixir EHR and RCM on Salesforce.
+- [Upward Health: RCM workflow automation](https://www.elixirehr.com/case-study/upward-health-rcm-workflow-automation/): Upward Health automated medical billing with Elixir RCM on Salesforce.
+- [Vitra Health: scaling revenue cycle operations](https://www.elixirehr.com/case-study/vitra-health-revenue-cycle-operations-elixir-rcm/): Vitra Health scaled its revenue cycle with Elixir RCM on Salesforce and ClaimMD.
+- [Community Wellness: behavioral health EHR and billing](https://www.elixirehr.com/case-study/community-wellness-behavioral-health-ehr-medical-billing/): A non-profit behavioral healthcare provider in Washington, DC unified intake, EHR and medical billing on Salesforce with Elixir.
+- [Palm Beach Eldercare: EHR and RCM](https://www.elixirehr.com/case-study/palm-beach-eldercare-ehr-medical-billing-rcm/): Streamlined patient care, automated medical billing and simplified third-party provider invoicing.
+- [Retreat: Elixir EHR on Salesforce Health Cloud](https://www.elixirehr.com/case-study/retreat-elixir-ehr-salesforce-health-cloud/): Onboarding, clinical care, lab ordering, e-prescribing and payments unified on Salesforce Health Cloud and Elixir EHR.
+- [Granite Recovery: patient pre-intake automation](https://www.elixirehr.com/case-study/granite-recovery-patient-pre-intake-automation/): Patient pre-intake automated with Elixir Contact Center on Salesforce and a bi-directional KIPU EHR integration.
+
+## Resources
+
+- [Blog](https://www.elixirehr.com/blog/): Articles on EHR, revenue cycle management, AI in healthcare and Salesforce for healthcare.
+- [Insights](https://www.elixirehr.com/insights/): Elixir's library of research, tools and resources.
+- [Guides and e-books](https://www.elixirehr.com/guides-ebooks/): Practical guides on EHR technology, practice management and healthcare workflows.
+- [Benchmark surveys](https://www.elixirehr.com/benchmark-surveys/): Healthcare benchmark surveys and findings on industry trends and operational challenges.
+- [Webinars and podcasts](https://www.elixirehr.com/webinars-podcasts/): Discussions on healthcare technology, EHR trends and practical lessons from industry voices.
+- [Press releases](https://www.elixirehr.com/press-releases/): Official ElixirEHR announcements, launches and partnerships.
+
+## Company
+
+- [About us](https://www.elixirehr.com/about-us/): The people behind ElixirEHR and its approach to helping healthcare organizations.
+- [Contact us](https://www.elixirehr.com/contact-us/): Ask a question or request a product demo.
+- [Referral program](https://www.elixirehr.com/referral-program/): Who can participate and how to recommend Elixir to healthcare organizations.
+- [Careers](https://www.elixirehr.com/careers/): Career opportunities on the ElixirEHR team.
+- [Privacy policy](https://www.elixirehr.com/privacy-policy/): What personal information elixirehr.com collects and how it is used. Elixir is a brand of Mirketa Inc.
+
+## Optional
+
+- [NAATP](https://www.elixirehr.com/naatp/): The National Association of Addiction Treatment Providers: membership, Code of Ethics and quality resources.
+- [AI in Healthcare: Overcoming Patient No-Shows (e-book)](https://www.elixirehr.com/e-book/ai-in-healthcare-overcoming-patient-no-shows-ebook/): How data-driven insights help providers reduce missed appointments.
+- [No-show rates benchmark report](https://www.elixirehr.com/benchmark-survey/benchmark-no-show-rates-report/): Compare your no-show rates to industry standards.
